@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Project page for Probing Visual Idiosyncrasies in Text-to-Image Models.">
+  <meta property="og:title" content="Probing Visual Idiosyncrasies in Text-to-Image Models">
+  <meta property="og:url" content="https://ppyyqq.github.io/whichmodel/">
+  <meta property="og:image" content="https://ppyyqq.github.io/whichmodel/assets/figure-framework.webp">
+  <title>Probing Visual Idiosyncrasies in Text-to-Image Models</title>
+  <link rel="stylesheet" href="assets/bulma.min.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-body">
+      <div class="container is-max-desktop has-text-centered">
+        <h1 class="title is-1 publication-title">Probing Visual Idiosyncrasies in<br> Text-to-Image Models</h1>
+        <div class="publication-authors">
+          <span><a href="https://ppyyqq.github.io/">Yongqian Peng</a><sup>1*</sup></span>
+          <span><a href="https://awfuact.github.io/">Hongjie Li</a><sup>1*</sup></span>
+          <span><a href="https://zyclbt.github.io/">Yichao Zhou</a><sup>1*</sup></span>
+          <span><a href="https://wellyzhang.github.io/">Chi Zhang</a><sup>1,2✉</sup></span>
+          <span><a href="https://yzhu.io/">Yixin Zhu</a><sup>1,2,3,4,5✉</sup></span>
+        </div>
+        <div class="affiliations">
+          <span><sup>1</sup> Peking University</span>
+          <span><sup>2</sup> State Key Laboratory of General Artificial Intelligence</span>
+          <span><sup>3</sup> Beijing Key Laboratory of Brain-Computer Interface and Mental Health Modulation</span>
+          <span><sup>4</sup> Embodied Intelligence Lab, PKU-Wuhan Institute for AI</span>
+          <span><sup>5</sup> XS Vision</span>
+        </div>
+        <p class="author-note"><sup>*</sup> Equal Contribution&nbsp;&nbsp; <sup>✉</sup> Corresponding Authors</p>
+        <div class="publication-links">
+          <a class="button is-rounded is-dark" href="https://arxiv.org/pdf/2611.34843">Paper</a>
+          <a class="button is-rounded is-dark" href="https://arxiv.org/abs/2611.34843">arXiv</a>
+          <a class="button is-rounded is-dark" href="https://github.com/PPYYQQ/whichmodel">Code</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero teaser" aria-label="Research overview">
+      <div class="hero-body">
+        <div class="container">
+          <figure class="paper-figure teaser-figure">
+            <a href="assets/pdf/figure-framework.pdf" target="_blank" rel="noopener" title="Open PDF"><img src="assets/figure-framework.webp" width="1440" height="1179" alt="Paper overview showing four-way attribution from matched prompts and the low-, mid-, and high-level analyses" fetchpriority="high"></a>
+            <figcaption>WhichModel studies whether images made from shared prompts reveal their source, then probes the visual cues at three levels. Click any figure or example image to open its PDF.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="hero is-small paper-section" id="examples">
+      <div class="hero-body">
+        <div class="container">
+          <h2 class="title is-2">Qualitative Examples</h2>
+
+          <h3 class="title is-4" id="matched-title">Matched-Prompt Outputs</h3>
+          <div class="carousel" data-carousel role="group" aria-roledescription="carousel" aria-labelledby="matched-title">
+            <div class="slides">
+              <div class="slide">
+                <p class="shared-prompt"><strong>ImageNet</strong> <q>a photo of zebra</q></p>
+                <div class="example-grid">
+                  <figure><a href="assets/pdf/zebra-hidream.pdf" target="_blank" rel="noopener" title="Open PDF"><img src="assets/zebra-hidream.webp" width="560" height="560" loading="lazy" alt="A zebra beside a tree on a dry savanna"></a><figcaption>HiDream-O1-Dev</figcaption></figure>
+                  <figure><a href="assets/pdf/zebra-flux.pdf" target="_blank" rel="noopener" title="Open PDF"><img src="assets/zebra-flux.webp" width="560" height="560" loading="lazy" alt="Two zebras in golden grass"></a><figcaption>FLUX.2-dev</figcaption></figure>
+                  <figure><a href="assets/pdf/zebra-hunyuan.pdf" target="_blank" rel="noopener" title="Open PDF"><img src="assets/zebra-hunyuan.webp" width="560" height="560" loading="lazy" alt="A close-up zebra portrait facing forward"></a><figcaption>HunyuanImage-3.0</figcaption></figure>
+                  <figure><a href="assets/pdf/zebra-qwen.pdf" target="_blank" rel="noopener" title="Open PDF"><img src="assets/zebra-qwen.webp" width="560" height="560" loading="lazy" alt="A side profile of a zebra"></a><figcaption>Qwen-Image-2512</figcaption></figure>
+                </div>
+              </div>
+              <div class="slide" hidden>
+                <p class="shared-prompt"><strong>ImageNet</strong> <q>a photo of anemone fish</q></p>
+                <div class="example-grid">
+                  <figure><a href="assets/pdf/fish-hidream.pdf" target="_blank" rel="noopener" title="Open PDF"><img src="assets/fish-hidream.webp" width="560" height="560" loading="lazy" alt="Clownfish among anemone tentacles"></a><figcaption>HiDream-O1-Dev</figcaption></figure>
+                  <figure><a href="assets/pdf/fish-flux.pdf" target="_blank" rel="noopener" title="Open PDF"><img src="assets/fish-flux.webp" width="560" height="560" loading="lazy" alt="Orange clownfish against a dark reef"></a><figcaption>FLUX.2-dev</figcaption></figure>
+                  <figure><a href="assets/pdf/fish-hunyuan.pdf" target="_blank" rel="noopener" title="Open PDF"><img src="assets/fish-hunyuan.webp" width="560" height="560" loading="lazy" alt="Clownfish above pale coral in blue water"></a><figcaption>HunyuanImage-3.0</figcaption></figure>
+                  <figure><a href="assets/pdf/fish-qwen.pdf" target="_blank" rel="noopener" title="Open PDF"><img src="assets/fish-qwen.webp" width="560" height="560" loading="lazy" alt="Close-up of a clownfish facing the camera"></a><figcaption>Qwen-Image-2512</figcaption></figure>
+                </div>
+              </div>
+              <div class="slide" hidden>
+                <p class="shared-prompt"><strong>ImageNet</strong> <q>a photo of giant panda</q></p>
+                <div class="example-grid">
+                  <figure><a href="assets/pdf/panda-hidream.pdf" target="_blank" rel="noopener" title="Open PDF"><img src="assets/panda-hidream.webp" width="560" height="560" loading="lazy" alt="A panda sitting in a bamboo grove"></a><figcaption>HiDream-O1-Dev</figcaption></figure>
+                  <figure><a href="assets/pdf/panda-flux.pdf" target="_blank" rel="noopener" title="Open PDF"><img src="assets/panda-flux.webp" width="560" height="560" loading="lazy" alt="A panda facing the camera from the forest floor"></a><figcaption>FLUX.2-dev</figcaption></figure>
+                  <figure><a href="assets/pdf/panda-hunyuan.pdf" target="_blank" rel="noopener" title="Open PDF"><img src="assets/panda-hunyuan.webp" width="560" height="560" loading="lazy" alt="A close-up panda portrait with a soft green background"></a><figcaption>HunyuanImage-3.0</figcaption></figure>
+                  <figure><a href="assets/pdf/panda-qwen.pdf" target="_blank" rel="noopener" title="Open PDF"><img src="assets/panda-qwen.webp" width="560" height="560" loading="lazy" alt="A panda beside a large tree trunk"></a><figcaption>Qwen-Image-2512</figcaption></figure>
+                </div>
+              </div>
+              <div class="slide" hidden>
+                <p class="shared-prompt"><strong>ImageNet</strong> <q>a photo of tabby</q></p>
+                <div class="example-grid">
+                  <figure><a href="assets/pdf/tabby-hidream.pdf" target="_blank" rel="noopener" title="Open PDF"><img src="assets/tabby-hidream.webp" width="560" height="560" loading="lazy" alt="A tabby lying on a blanket"></a><figcaption>HiDream-O1-Dev</figcaption></figure>
+                  <figure><a href="assets/pdf/tabby-flux.pdf" target="_blank" rel="noopener" title="Open PDF"><img src="assets/tabby-flux.webp" width="560" height="560" loading="lazy" alt="A tabby on a sunlit floor"></a><figcaption>FLUX.2-dev</figcaption></figure>
+                  <figure><a href="assets/pdf/tabby-hunyuan.pdf" target="_blank" rel="noopener" title="Open PDF"><img src="assets/tabby-hunyuan.webp" width="560" height="560" loading="lazy" alt="Close-up of a green-eyed tabby"></a><figcaption>HunyuanImage-3.0</figcaption></figure>
+                  <figure><a href="assets/pdf/tabby-qwen.pdf" target="_blank" rel="noopener" title="Open PDF"><img src="assets/tabby-qwen.webp" width="560" height="560" loading="lazy" alt="A tabby sitting against a dark green background"></a><figcaption>Qwen-Image-2512</figcaption></figure>
+                </div>
+              </div>
+              <div class="slide" hidden>
+                <p class="shared-prompt"><strong>ImageNet</strong> <q>a photo of black swan, which is also known as Cygnus atratus</q></p>
+                <div class="example-grid">
+                  <figure><a href="assets/pdf/swan-hidream.pdf" target="_blank" rel="noopener" title="Open PDF"><img src="assets/swan-hidream.webp" width="560" height="560" loading="lazy" alt="A black swan swimming past a grassy bank"></a><figcaption>HiDream-O1-Dev</figcaption></figure>
+                  <figure><a href="assets/pdf/swan-flux.pdf" target="_blank" rel="noopener" title="Open PDF"><img src="assets/swan-flux.webp" width="560" height="560" loading="lazy" alt="A black swan in water reflecting a pale gold sky"></a><figcaption>FLUX.2-dev</figcaption></figure>
+                  <figure><a href="assets/pdf/swan-hunyuan.pdf" target="_blank" rel="noopener" title="Open PDF"><img src="assets/swan-hunyuan.webp" width="560" height="560" loading="lazy" alt="A black swan's curved neck in profile"></a><figcaption>HunyuanImage-3.0</figcaption></figure>
+                  <figure><a href="assets/pdf/swan-qwen.pdf" target="_blank" rel="noopener" title="Open PDF"><img src="assets/swan-qwen.webp" width="560" height="560" loading="lazy" alt="A black swan facing the camera"></a><figcaption>Qwen-Image-2512</figcaption></figure>
+                </div>
+              </div>
+              <div class="slide" hidden>
+                <p class="shared-prompt"><strong>Winoground</strong> <q>an old person kisses a young person</q></p>
+                <div class="example-grid">
+                  <figure><a href="assets/pdf/kiss-hidream.pdf" target="_blank" rel="noopener" title="Open PDF"><img src="assets/kiss-hidream.webp" width="560" height="560" loading="lazy" alt="An older and a younger person embracing indoors"></a><figcaption>HiDream-O1-Dev</figcaption></figure>
+                  <figure><a href="assets/pdf/kiss-flux.pdf" target="_blank" rel="noopener" title="Open PDF"><img src="assets/kiss-flux.webp" width="560" height="560" loading="lazy" alt="A close-up of an older and a younger person kissing"></a><figcaption>FLUX.2-dev</figcaption></figure>
+                  <figure><a href="assets/pdf/kiss-hunyuan.pdf" target="_blank" rel="noopener" title="Open PDF"><img src="assets/kiss-hunyuan.webp" width="560" height="560" loading="lazy" alt="An older man and a boy leaning toward each other outdoors"></a><figcaption>HunyuanImage-3.0</figcaption></figure>
+                  <figure><a href="assets/pdf/kiss-qwen.pdf" target="_blank" rel="noopener" title="Open PDF"><img src="assets/kiss-qwen.webp" width="560" height="560" loading="lazy" alt="An older woman kissing a younger woman on the cheek"></a><figcaption>Qwen-Image-2512</figcaption></figure>
+                </div>
+              </div>
+              <div class="slide" hidden>
+                <p class="shared-prompt"><strong>Winoground</strong> <q>the happy one is on the left and the upset one is on the right</q></p>
+                <div class="example-grid">
+                  <figure><a href="assets/pdf/expressions-hidream.pdf" target="_blank" rel="noopener" title="Open PDF"><img src="assets/expressions-hidream.webp" width="560" height="560" loading="lazy" alt="Two seated men with different expressions"></a><figcaption>HiDream-O1-Dev</figcaption></figure>
+                  <figure><a href="assets/pdf/expressions-flux.pdf" target="_blank" rel="noopener" title="Open PDF"><img src="assets/expressions-flux.webp" width="560" height="560" loading="lazy" alt="A cartoon of a smiling and an upset boy"></a><figcaption>FLUX.2-dev</figcaption></figure>
+                  <figure><a href="assets/pdf/expressions-hunyuan.pdf" target="_blank" rel="noopener" title="Open PDF"><img src="assets/expressions-hunyuan.webp" width="560" height="560" loading="lazy" alt="Two people looking at one another outdoors"></a><figcaption>HunyuanImage-3.0</figcaption></figure>
+                  <figure><a href="assets/pdf/expressions-qwen.pdf" target="_blank" rel="noopener" title="Open PDF"><img src="assets/expressions-qwen.webp" width="560" height="560" loading="lazy" alt="Side-by-side portraits of a smiling and a frowning woman"></a><figcaption>Qwen-Image-2512</figcaption></figure>
+                </div>
+              </div>
+            </div>
+            <div class="carousel-controls" hidden>
+              <button class="carousel-arrow" type="button" data-step="-1" aria-label="Previous prompt">❮</button>
+              <span role="status">1 / 7</span>
+              <button class="carousel-arrow" type="button" data-step="1" aria-label="Next prompt">❯</button>
+            </div>
+          </div>
+          <p class="section-note">Each slide shows four generators’ outputs for a shared prompt.</p>
+
+          <h3 class="title is-4 example-title">Mid-Level Representations</h3>
+          <div class="example-grid montage-grid">
+            <figure><a href="assets/pdf/mid-zebra.pdf" target="_blank" rel="noopener" title="Open PDF"><img src="assets/mid-zebra.webp" width="560" height="560" loading="lazy" alt="Four-part montage of a zebra showing depth, albedo, RGB, and mask"></a><figcaption>Zebra</figcaption></figure>
+            <figure><a href="assets/pdf/mid-panda.pdf" target="_blank" rel="noopener" title="Open PDF"><img src="assets/mid-panda.webp" width="560" height="560" loading="lazy" alt="Four-part montage of a panda showing depth, albedo, RGB, and mask"></a><figcaption>Giant panda</figcaption></figure>
+            <figure><a href="assets/pdf/mid-fish.pdf" target="_blank" rel="noopener" title="Open PDF"><img src="assets/mid-fish.webp" width="560" height="560" loading="lazy" alt="Four-part montage of a fish showing depth, albedo, RGB, and mask"></a><figcaption>Anemone fish</figcaption></figure>
+            <figure><a href="assets/pdf/mid-tabby.pdf" target="_blank" rel="noopener" title="Open PDF"><img src="assets/mid-tabby.webp" width="560" height="560" loading="lazy" alt="Four-part montage of a tabby showing depth, albedo, RGB, and mask"></a><figcaption>Tabby</figcaption></figure>
+          </div>
+          <p class="section-note">Each HiDream-O1-Dev example shows estimated depth, estimated albedo, the original image, and the segmentation mask, from left to right.</p>
+
+          <h3 class="title is-4 example-title" id="captions-title">High-Level Style and Background</h3>
+          <div class="carousel" data-carousel role="group" aria-roledescription="carousel" aria-labelledby="captions-title">
+            <div class="slides">
+              <div class="slide">
+                <p class="shared-prompt"><strong>Shared prompt</strong> <q>a photo of zebra</q></p>
+                <div class="caption-grid">
+                  <figure class="caption-example">
+                    <a href="assets/pdf/zebra-hidream.pdf" target="_blank" rel="noopener" title="Open PDF"><img src="assets/zebra-hidream.webp" width="560" height="560" loading="lazy" alt="A full-body zebra in an open savanna"></a>
+                    <figcaption><strong>HiDream-O1-Dev</strong><dl><dt>Style</dt><dd><q>warm, sun-drenched quality with soft, golden lighting</q></dd><dt>Background</dt><dd><q>scattered acacia trees and low shrubs</q></dd></dl></figcaption>
+                  </figure>
+                  <figure class="caption-example">
+                    <a href="assets/pdf/zebra-hunyuan.pdf" target="_blank" rel="noopener" title="Open PDF"><img src="assets/zebra-hunyuan.webp" width="560" height="560" loading="lazy" alt="A tight zebra portrait against a blurred backdrop"></a>
+                    <figcaption><strong>HunyuanImage-3.0</strong><dl><dt>Style</dt><dd><q>a soft, naturalistic style with shallow depth of field</q></dd><dt>Background</dt><dd><q>indistinct shapes and muted tones of green and brown</q></dd></dl></figcaption>
+                  </figure>
+                </div>
+              </div>
+              <div class="slide" hidden>
+                <p class="shared-prompt"><strong>Shared prompt</strong> <q>a photo of tabby</q></p>
+                <div class="caption-grid">
+                  <figure class="caption-example">
+                    <a href="assets/pdf/tabby-flux.pdf" target="_blank" rel="noopener" title="Open PDF"><img src="assets/tabby-flux.webp" width="560" height="560" loading="lazy" alt="A tabby on a wood floor in warm sunlight"></a>
+                    <figcaption><strong>FLUX.2-dev</strong><dl><dt>Style</dt><dd><q>golden sunlight casting gentle highlights and shadows</q></dd><dt>Background</dt><dd><q>warm-toned indoor elements</q></dd></dl></figcaption>
+                  </figure>
+                  <figure class="caption-example">
+                    <a href="assets/pdf/tabby-hunyuan.pdf" target="_blank" rel="noopener" title="Open PDF"><img src="assets/tabby-hunyuan.webp" width="560" height="560" loading="lazy" alt="A tabby portrait with a softly blurred background"></a>
+                    <figcaption><strong>HunyuanImage-3.0</strong><dl><dt>Style</dt><dd><q>a soft, intimate portrait style with shallow depth of field</q></dd><dt>Background</dt><dd><q>soft, out-of-focus areas of muted beige, gray, and brown tones</q></dd></dl></figcaption>
+                  </figure>
+                </div>
+              </div>
+            </div>
+            <div class="carousel-controls" hidden>
+              <button class="carousel-arrow" type="button" data-step="-1" aria-label="Previous caption example">❮</button>
+              <span role="status">1 / 2</span>
+              <button class="carousel-arrow" type="button" data-step="1" aria-label="Next caption example">❯</button>
+            </div>
+          </div>
+          <p class="section-note">Excerpts from Qwen3-VL-8B-Instruct describe lighting, framing, and scenery that each prompt leaves unspecified.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="hero is-small paper-section" id="abstract">
+      <div class="hero-body">
+        <div class="container">
+          <h2 class="title is-2">Abstract</h2>
+          <div class="content">
+            <p>Leading text-to-image models produce images of comparable quality. We ask whether those images still carry recurring visual cues that reveal their source, and which cues make attribution possible. To control what the images depict, we give four generators the same prompts and train classifiers to identify the generator from the image alone.</p>
+            <p>ResNet-50 reaches <strong>100.00%</strong> four-way accuracy on the ImageNet-derived evaluation prompts and <strong>98.94%</strong> on Winoground prompts after training on ImageNet-derived images. The signal persists across classifier architectures and under substantial image corruptions. In a separate two-way task, human participants average <strong>62.61%</strong> without guidance.</p>
+            <p>We trace these visual idiosyncrasies at three levels. Texture statistics alone support near-perfect attribution. Estimated object layout, depth, and albedo each retain source information. Image captions reveal recurring choices of style and background that the prompts leave open. A one-sentence hint about these cues increases mean human accuracy by <strong>9.03 percentage points</strong>. The findings offer a way to compare generators and help explain why hiding model names may leave source cues visible in human evaluations.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="hero is-small paper-section" id="method">
+      <div class="hero-body">
+        <div class="container">
+          <h2 class="title is-2">Method Overview</h2>
+          <div class="content">
+            <p>WhichModel treats attribution as four-way classification. Multiple generators render the same prompt, and a separate classifier learns to predict the generator using only the resulting image. We then train classifiers on different representations to test which visual cues retain source information.</p>
+            <ul>
+              <li><strong>Low level.</strong> Handcrafted statistics describe texture alongside tone, color, edges, and other pixel-level features.</li>
+              <li><strong>Mid level.</strong> Segmentation masks, depth maps, and albedo maps isolate layout, geometry, and surface appearance.</li>
+              <li><strong>High level.</strong> Vision-language models describe image style and background separately, and a text classifier predicts the source from those descriptions.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="hero is-small paper-section" id="setup">
+      <div class="hero-body">
+        <div class="container">
+          <h2 class="title is-2">Task Setup</h2>
+          <div class="content">
+            <p><strong>Model attribution.</strong> HiDream-O1-Dev, FLUX.2-dev, HunyuanImage-3.0, and Qwen-Image-2512 each render 1,000 ImageNet-derived prompts with four generation seeds. Classifiers are trained on ImageNet-derived images and evaluated on unseen prompts from that family and on compositional Winoground prompts. Four-way chance accuracy is 25%.</p>
+            <p><strong>Human attribution.</strong> Participants study reference boards marked Set A and Set B, then assign each new image to one of those two generators. A second group receives a one-sentence hint to compare style, texture, and background. Two-way chance accuracy is 50%.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="hero is-small paper-section" id="results">
+      <div class="hero-body">
+        <div class="container">
+          <h2 class="title is-2">Key Results</h2>
+          <div class="result-grid">
+            <figure class="paper-figure">
+              <h3 class="title is-4">Cross-Prompt Generalization</h3>
+              <a href="assets/pdf/figure-cross-prompt.pdf" target="_blank" rel="noopener" title="Open PDF"><img src="assets/figure-cross-prompt.webp" width="1080" height="400" loading="lazy" alt="Four classifiers compared on ImageNet and Winoground attribution"></a>
+              <figcaption>All four classifiers transfer to Winoground. ResNet-50 reaches <strong>98.94%</strong> after training on ImageNet-derived images.</figcaption>
+            </figure>
+            <figure class="paper-figure">
+              <h3 class="title is-4">Training-Set Size</h3>
+              <a href="assets/pdf/figure-training.pdf" target="_blank" rel="noopener" title="Open PDF"><img src="assets/figure-training.webp" width="1080" height="440" loading="lazy" alt="Attribution accuracy rises with the number of images per generator"></a>
+              <figcaption>ResNet-50 already reaches <strong>60.96%</strong> with ten training images per generator.</figcaption>
+            </figure>
+          </div>
+
+          <section class="full-result" id="corruptions" aria-labelledby="corruptions-title">
+            <h3 class="title is-4" id="corruptions-title">Robustness to Image Corruptions</h3>
+            <p class="mb-4">Each row uses a separate ResNet-50 trained and tested with the same transformation. Chance accuracy for the four-way task is 25%.</p>
+            <div class="result-grid">
+              <table class="table is-fullwidth mid-results" aria-label="ResNet-50 accuracy under image corruptions">
+                <thead><tr><th scope="col">Corruption</th><th scope="col">Setting</th><th scope="col" class="has-text-right">Accuracy</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">None</th><td>Original image</td><td class="has-text-right">100.00%</td></tr>
+                  <tr><th scope="row">Color jitter</th><td>Strength 1.0</td><td class="has-text-right">100.00%</td></tr>
+                  <tr><th scope="row">Color jitter</th><td>Strength 2.0</td><td class="has-text-right">99.94%</td></tr>
+                  <tr><th scope="row">Gaussian blur</th><td>Radius 4 px</td><td class="has-text-right">100.00%</td></tr>
+                  <tr><th scope="row">Gaussian blur</th><td>Radius 8 px</td><td class="has-text-right">100.00%</td></tr>
+                  <tr><th scope="row">Gaussian noise</th><td>Blend weight 0.4</td><td class="has-text-right">99.91%</td></tr>
+                  <tr><th scope="row">Gaussian noise</th><td>Blend weight 0.8</td><td class="has-text-right">97.99%</td></tr>
+                  <tr><th scope="row">Low resolution</th><td>32 × 32 px</td><td class="has-text-right">100.00%</td></tr>
+                  <tr><th scope="row">Low resolution</th><td>8 × 8 px</td><td class="has-text-right">99.21%</td></tr>
+                  <tr><th scope="row">Low resolution</th><td>2 × 2 px</td><td class="has-text-right">84.74%</td></tr>
+                </tbody>
+              </table>
+              <figure class="paper-figure">
+                <a href="assets/pdf/figure-corruptions.pdf" target="_blank" rel="noopener" title="Open PDF"><img src="assets/figure-corruptions.webp" width="1440" height="819" loading="lazy" alt="An original image and seven versions showing color jitter, blur, noise, low resolution, patch shuffling, and two VAE reconstructions"></a>
+                <figcaption>Example transformations applied to the same image. Shuffling 32 × 32 patches retains <strong>99.43%</strong> accuracy, and training and testing on either VAE reconstruction yields <strong>100.00%</strong>. <a class="inline-link" href="https://arxiv.org/html/2611.34843v1#A2.SS3">Full corruption results</a></figcaption>
+              </figure>
+            </div>
+          </section>
+
+          <figure class="paper-figure full-result">
+            <h3 class="title is-4">Low-Level Texture</h3>
+            <a href="assets/pdf/figure-texture.pdf" target="_blank" rel="noopener" title="Open PDF"><img src="assets/figure-texture.webp" width="1440" height="363" loading="lazy" alt="Texture-feature embeddings group images by generator in both prompt families"></a>
+            <figcaption>A classifier using 38 texture features reaches <strong>99.76%</strong> on ImageNet-derived prompts and <strong>99.07%</strong> on Winoground. The plotted groups show structure across both prompt families.</figcaption>
+          </figure>
+
+          <div class="result-grid full-result">
+            <figure class="paper-figure">
+              <h3 class="title is-4">Average Object Layout</h3>
+              <a href="assets/pdf/figure-layout.pdf" target="_blank" rel="noopener" title="Open PDF"><img src="assets/figure-layout.webp" width="1080" height="957" loading="lazy" alt="Mean signed distance maps from four generators' segmentation masks"></a>
+              <figcaption>Qwen-Image-2512 renders the largest object on average in the matched set.</figcaption>
+            </figure>
+            <table class="table is-fullwidth mid-results">
+              <caption class="title is-4">Mid-Level Attribution</caption>
+              <thead><tr><th scope="col">Input</th><th scope="col">ImageNet</th><th scope="col">Winoground</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Object mask</th><td>59.50%</td><td>46.73%</td></tr>
+                <tr><th scope="row">Depth map</th><td>87.72%</td><td>70.50%</td></tr>
+                <tr><th scope="row">Albedo map</th><td>99.75%</td><td>97.73%</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="content full-result">
+            <h3 class="title is-4">High-Level Attribution</h3>
+            <p>Using Qwen3-VL’s background descriptions alone, a text classifier achieves <strong>71.12%</strong> on ImageNet and <strong>65.11%</strong> on Winoground. Chance accuracy is 25%.</p>
+          </div>
+
+          <div class="result-grid full-result">
+            <figure class="paper-figure">
+              <h3 class="title is-4">Human Source Attribution</h3>
+              <a href="assets/pdf/figure-pairwise.pdf" target="_blank" rel="noopener" title="Open PDF"><img src="assets/figure-pairwise.webp" width="1080" height="441" loading="lazy" alt="Histogram of 69 participants' accuracy on the two-way task"></a>
+              <figcaption>Human participants average <strong>62.61%</strong> without a hint. ResNet-50 averages <strong>99.99%</strong> on the same model pairs.</figcaption>
+            </figure>
+            <figure class="paper-figure">
+              <h3 class="title is-4">Effect of a Hint</h3>
+              <a href="assets/pdf/figure-hint.pdf" target="_blank" rel="noopener" title="Open PDF"><img src="assets/figure-hint.webp" width="1080" height="506" loading="lazy" alt="Human accuracy increases from 62.61 percent without a hint to 71.64 percent with a hint"></a>
+              <figcaption>Asking participants to compare style, texture, and background raises accuracy to <strong>71.64%</strong>, an improvement of <strong>9.03 percentage points</strong>.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="hero is-small paper-section" id="bibtex">
+      <div class="hero-body">
+        <div class="container">
+          <h2 class="title is-2">BibTeX</h2>
+          <pre><code>@article{peng2026probing,
+  title={Probing Visual Idiosyncrasies in Text-to-Image Models},
+  author={Peng, Yongqian and Li, Hongjie and Zhou, Yichao and Zhang, Chi and Zhu, Yixin},
+  journal={arXiv preprint arXiv:2611.34843},
+  year={2026}
+}</code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container content has-text-centered">
+      <p>Page layout adapted from <a href="https://ppyyqq.github.io/aicc/">AICC</a> and the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template">Academic Project Page Template</a>, based on <a href="https://nerfies.github.io/">Nerfies</a>. The layout is licensed under <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+    </div>
+  </footer>
+</body>
+</html>
