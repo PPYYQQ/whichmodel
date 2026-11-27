@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="assets/bulma.min.css">
   <link rel="stylesheet" href="style.css">
   <script src="main.js" defer></script>
+  <script src="source-game.js" defer></script>
 </head>
 <body>
   <header class="hero">
@@ -305,6 +306,49 @@
               <img src="assets/figure-hint.webp" width="1080" height="506" loading="lazy" alt="Human accuracy increases from 62.61 percent without a hint to 71.64 percent with a hint">
               <figcaption>Asking participants to compare style, texture, and background raises accuracy to <strong>71.64%</strong>, an improvement of <strong>9.03 percentage points</strong>.</figcaption>
             </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="hero is-small paper-section" id="source-game" aria-labelledby="source-game-title" hidden>
+      <div class="hero-body">
+        <div class="container">
+          <h2 class="title is-2" id="source-game-title">Guess the Source</h2>
+          <p>Use the two reference images to decide which model generated the test image. There are 15 questions.</p>
+          <button class="button is-rounded is-dark source-game-start" type="button" data-start-game>Start game</button>
+
+          <div class="source-game-play" data-game-play hidden>
+            <p class="source-game-progress" data-game-progress tabindex="-1"></p>
+            <div class="source-game-board" data-game-board>
+              <figure>
+                <figcaption><strong>Test prompt</strong> <q data-test-prompt></q></figcaption>
+                <img class="source-game-image" width="640" height="640" decoding="async" alt="" data-test-image>
+              </figure>
+              <div>
+                <p><strong>Reference prompt</strong> <q data-reference-prompt></q></p>
+                <div class="source-game-options" role="group" aria-label="Choose the source model">
+                  <div class="source-game-option">
+                    <img class="source-game-image" width="560" height="560" decoding="async" alt="" data-reference-image>
+                    <button class="button is-light" type="button" data-model-choice disabled></button>
+                  </div>
+                  <div class="source-game-option">
+                    <img class="source-game-image" width="560" height="560" decoding="async" alt="" data-reference-image>
+                    <button class="button is-light" type="button" data-model-choice disabled></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="source-game-feedback">
+            <div role="status" aria-atomic="true">
+              <p data-game-feedback></p>
+              <div class="source-game-prediction" data-game-prediction hidden>
+                <p>Pairwise ResNet-50 predicted <strong data-predicted-model></strong>.</p>
+                <p data-predicted-probabilities></p>
+              </div>
+            </div>
+            <button class="button is-rounded is-dark" type="button" data-next-question hidden>Next question</button>
           </div>
         </div>
       </div>
