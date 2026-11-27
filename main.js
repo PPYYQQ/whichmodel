@@ -41,8 +41,8 @@ for (const carousel of document.querySelectorAll("[data-carousel]")) {
     resetAutoplay = () => {
       clearTimeout(timer);
       const hovered = canHover.matches && carousel.matches(":hover");
-      const focused = carousel.contains(document.activeElement) && document.activeElement !== toggle;
-      if (playing && visible && !document.hidden && !hovered && !focused) {
+      const keyboardFocus = controls.querySelector("[data-step]:focus-visible");
+      if (playing && visible && !document.hidden && !hovered && !keyboardFocus) {
         timer = setTimeout(() => move(1, true), Number(carousel.dataset.autoplay));
       }
     };
