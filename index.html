@@ -47,8 +47,21 @@
         <div class="container">
           <figure class="paper-figure teaser-figure">
             <a href="assets/pdf/figure-framework.pdf" target="_blank" rel="noopener" title="Open PDF"><img src="assets/figure-framework.webp" width="1440" height="1179" alt="Paper overview showing four-way attribution from matched prompts and the low-, mid-, and high-level analyses" fetchpriority="high"></a>
-            <figcaption>WhichModel studies whether images made from shared prompts reveal their source, then probes the visual cues at three levels. Click any figure or example image to open its PDF.</figcaption>
+            <figcaption>WhichModel studies whether images made from shared prompts reveal their source, then probes the visual cues at three levels.</figcaption>
           </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="hero is-small paper-section" id="abstract">
+      <div class="hero-body">
+        <div class="container">
+          <h2 class="title is-2">Abstract</h2>
+          <div class="content">
+            <p>Leading text-to-image models produce images of comparable quality. We ask whether those images still carry recurring visual cues that reveal their source, and which cues make attribution possible. To control what the images depict, we give four generators the same prompts and train classifiers to identify the generator from the image alone.</p>
+            <p>ResNet-50 reaches <strong>100.00%</strong> four-way accuracy on the ImageNet-derived evaluation prompts and <strong>98.94%</strong> on Winoground prompts after training on ImageNet-derived images. The signal persists across classifier architectures and under substantial image corruptions. In a separate two-way task, human participants average <strong>62.61%</strong> without guidance.</p>
+            <p>We trace these visual idiosyncrasies at three levels. Texture statistics alone support near-perfect attribution. Estimated object layout, depth, and albedo each retain source information. Image captions reveal recurring choices of style and background that the prompts leave open. A one-sentence hint about these cues increases mean human accuracy by <strong>9.03 percentage points</strong>. The findings offer a way to compare generators and help explain why hiding model names may leave source cues visible in human evaluations.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -179,19 +192,6 @@
             </div>
           </div>
           <p class="section-note">Excerpts from Qwen3-VL-8B-Instruct describe lighting, framing, and scenery that each prompt leaves unspecified.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="hero is-small paper-section" id="abstract">
-      <div class="hero-body">
-        <div class="container">
-          <h2 class="title is-2">Abstract</h2>
-          <div class="content">
-            <p>Leading text-to-image models produce images of comparable quality. We ask whether those images still carry recurring visual cues that reveal their source, and which cues make attribution possible. To control what the images depict, we give four generators the same prompts and train classifiers to identify the generator from the image alone.</p>
-            <p>ResNet-50 reaches <strong>100.00%</strong> four-way accuracy on the ImageNet-derived evaluation prompts and <strong>98.94%</strong> on Winoground prompts after training on ImageNet-derived images. The signal persists across classifier architectures and under substantial image corruptions. In a separate two-way task, human participants average <strong>62.61%</strong> without guidance.</p>
-            <p>We trace these visual idiosyncrasies at three levels. Texture statistics alone support near-perfect attribution. Estimated object layout, depth, and albedo each retain source information. Image captions reveal recurring choices of style and background that the prompts leave open. A one-sentence hint about these cues increases mean human accuracy by <strong>9.03 percentage points</strong>. The findings offer a way to compare generators and help explain why hiding model names may leave source cues visible in human evaluations.</p>
-          </div>
         </div>
       </div>
     </section>
