@@ -9,9 +9,9 @@
   <meta property="og:image" content="https://ppyyqq.github.io/whichmodel/assets/figure-framework.webp">
   <title>Probing Visual Idiosyncrasies in Text-to-Image Models</title>
   <link rel="stylesheet" href="assets/bulma.min.css">
-  <link rel="stylesheet" href="style.css">
-  <script src="main.js" defer></script>
-  <script src="source-game.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script src="main.js?v=2" defer></script>
+  <script src="source-game.js?v=2" defer></script>
 </head>
 <body>
   <header class="hero">
@@ -58,9 +58,7 @@
         <div class="container">
           <h2 class="title is-2">Abstract</h2>
           <div class="content">
-            <p>Leading text-to-image models produce images of comparable quality. We ask whether those images still carry recurring visual cues that reveal their source, and which cues make attribution possible. To control what the images depict, we give four generators the same prompts and train classifiers to identify the generator from the image alone.</p>
-            <p>ResNet-50 reaches <strong>100.00%</strong> four-way accuracy on the ImageNet-derived evaluation prompts and <strong>98.94%</strong> on Winoground prompts after training on ImageNet-derived images. The signal persists across classifier architectures and under substantial image corruptions. In a separate two-way task, human participants average <strong>62.61%</strong> without guidance.</p>
-            <p>We trace these visual idiosyncrasies at three levels. Texture statistics alone support near-perfect attribution. Estimated object layout, depth, and albedo each retain source information. Image captions reveal recurring choices of style and background that the prompts leave open. A one-sentence hint about these cues increases mean human accuracy by <strong>9.03 percentage points</strong>. The findings offer a way to compare generators and help explain why hiding model names may leave source cues visible in human evaluations.</p>
+            <p>Text-to-Image (T2I) models turn short text descriptions into images, and the leading models now produce images of comparable visual quality. Whether their outputs still carry model-specific characteristics matters for attribution, for model comparison beyond aggregate quality, and for evaluations that assume anonymity. We ask whether images from frontier T2I models can still be classified by source, and which visual properties make this possible. Here we show that a standard ResNet-50 identifies the source of an image among HiDream-O1-Dev, FLUX.2-dev, HunyuanImage-3.0, and Qwen-Image-2512, the four highest-ranked open-source models on the Text-to-Image Arena, with 100.00% accuracy on held-out prompts. Human participants reach only 62.61% on the pairwise version of this task, so the distinguishing cues are not visually obvious; they are also not tied to a particular classifier and survive severe image corruptions and out-of-distribution prompts. We trace them to visual idiosyncrasies at three levels: low-level texture statistics alone let a lightweight multi-layer perceptron match ResNet-50; object layout, depth, and albedo estimated from the images each carry a source signal; and image captions reveal model-specific preferences in style and background that the prompts never specify. A one-sentence hint about these cues raises human accuracy by 9.03 percentage points. These idiosyncrasies make source classification a tool for measuring similarity between models and between real and generated images, and they caution against assuming anonymity in human preference evaluation of T2I models. Project page: <a href="https://ppyyqq.github.io/whichmodel/">https://ppyyqq.github.io/whichmodel/</a>.</p>
           </div>
         </div>
       </div>
@@ -72,7 +70,7 @@
           <h2 class="title is-2">Qualitative Examples</h2>
 
           <h3 class="title is-4" id="matched-title">Matched-Prompt Outputs</h3>
-          <div class="carousel" data-carousel role="group" aria-roledescription="carousel" aria-labelledby="matched-title">
+          <div class="carousel" data-carousel data-autoplay="5500" role="group" aria-roledescription="carousel" aria-labelledby="matched-title">
             <div class="slides">
               <div class="slide">
                 <p class="shared-prompt"><strong>ImageNet</strong> <q>a photo of zebra</q></p>
@@ -142,6 +140,7 @@
               <button class="carousel-arrow" type="button" data-step="-1" aria-label="Previous prompt">❮</button>
               <span role="status">1 / 7</span>
               <button class="carousel-arrow" type="button" data-step="1" aria-label="Next prompt">❯</button>
+              <button class="carousel-arrow carousel-toggle" type="button" data-autoplay-toggle aria-label="Pause slideshow">❚❚</button>
             </div>
           </div>
           <p class="section-note">Each slide shows four generators’ outputs for a shared prompt.</p>
@@ -156,39 +155,161 @@
           <p class="section-note">Each HiDream-O1-Dev example shows estimated depth, estimated albedo, the original image, and the segmentation mask, from left to right.</p>
 
           <h3 class="title is-4 example-title" id="captions-title">High-Level Style and Background</h3>
-          <div class="carousel" data-carousel role="group" aria-roledescription="carousel" aria-labelledby="captions-title">
+          <div class="carousel" data-carousel data-autoplay="9000" role="group" aria-roledescription="carousel" aria-labelledby="captions-title">
             <div class="slides">
               <div class="slide">
                 <p class="shared-prompt"><strong>Shared prompt</strong> <q>a photo of zebra</q></p>
-                <div class="caption-grid">
+                <div class="example-grid caption-grid">
                   <figure class="caption-example">
-                    <img src="assets/zebra-hidream.webp" width="560" height="560" loading="lazy" alt="A full-body zebra in an open savanna">
-                    <figcaption><strong>HiDream-O1-Dev</strong><dl><dt>Style</dt><dd><q>warm, sun-drenched quality with soft, golden lighting</q></dd><dt>Background</dt><dd><q>scattered acacia trees and low shrubs</q></dd></dl></figcaption>
+                    <img alt="A zebra beside a tree on a dry savanna" height="560" loading="lazy" src="assets/zebra-hidream.webp" width="560">
+                    <figcaption><strong>HiDream-O1-Dev</strong><dl><dt>Style</dt><dd><q>warm, sun-drenched savanna scene</q></dd><dt>Background</dt><dd><q>scattered acacia trees and low shrubs</q></dd></dl></figcaption>
                   </figure>
                   <figure class="caption-example">
-                    <img src="assets/zebra-hunyuan.webp" width="560" height="560" loading="lazy" alt="A tight zebra portrait against a blurred backdrop">
-                    <figcaption><strong>HunyuanImage-3.0</strong><dl><dt>Style</dt><dd><q>a soft, naturalistic style with shallow depth of field</q></dd><dt>Background</dt><dd><q>indistinct shapes and muted tones of green and brown</q></dd></dl></figcaption>
+                    <img alt="Two zebras in golden grass" height="560" loading="lazy" src="assets/zebra-flux.webp" width="560">
+                    <figcaption><strong>FLUX.2-dev</strong><dl><dt>Style</dt><dd><q>warm, golden-hour glow</q></dd><dt>Background</dt><dd><q>a vast, golden-brown grassland</q></dd></dl></figcaption>
+                  </figure>
+                  <figure class="caption-example">
+                    <img alt="A close-up zebra portrait facing forward" height="560" loading="lazy" src="assets/zebra-hunyuan.webp" width="560">
+                    <figcaption><strong>HunyuanImage-3.0</strong><dl><dt>Style</dt><dd><q>striking, intimate portrait</q></dd><dt>Background</dt><dd><q>patches of muted green and brown tones</q></dd></dl></figcaption>
+                  </figure>
+                  <figure class="caption-example">
+                    <img alt="A side profile of a zebra" height="560" loading="lazy" src="assets/zebra-qwen.webp" width="560">
+                    <figcaption><strong>Qwen-Image-2512</strong><dl><dt>Style</dt><dd><q>serene, naturalistic portrait</q></dd><dt>Background</dt><dd><q>shapes of trees and foliage</q></dd></dl></figcaption>
+                  </figure>
+                </div>
+              </div>
+              <div class="slide" hidden>
+                <p class="shared-prompt"><strong>Shared prompt</strong> <q>a photo of anemone fish</q></p>
+                <div class="example-grid caption-grid">
+                  <figure class="caption-example">
+                    <img alt="Clownfish among anemone tentacles" height="560" loading="lazy" src="assets/fish-hidream.webp" width="560">
+                    <figcaption><strong>HiDream-O1-Dev</strong><dl><dt>Style</dt><dd><q>rich, saturated color palette</q></dd><dt>Background</dt><dd><q>various colorful coral formations</q></dd></dl></figcaption>
+                  </figure>
+                  <figure class="caption-example">
+                    <img alt="Orange clownfish against a dark reef" height="560" loading="lazy" src="assets/fish-flux.webp" width="560">
+                    <figcaption><strong>FLUX.2-dev</strong><dl><dt>Style</dt><dd><q>vivid, sharply focused underwater scene</q></dd><dt>Background</dt><dd><q>a coral reef or rocky seabed environment</q></dd></dl></figcaption>
+                  </figure>
+                  <figure class="caption-example">
+                    <img alt="Clownfish above pale coral in blue water" height="560" loading="lazy" src="assets/fish-hunyuan.webp" width="560">
+                    <figcaption><strong>HunyuanImage-3.0</strong><dl><dt>Style</dt><dd><q>serene, sun-dappled underwater scene</q></dd><dt>Background</dt><dd><q>out-of-focus coral formations</q></dd></dl></figcaption>
+                  </figure>
+                  <figure class="caption-example">
+                    <img alt="Close-up of a clownfish facing the camera" height="560" loading="lazy" src="assets/fish-qwen.webp" width="560">
+                    <figcaption><strong>Qwen-Image-2512</strong><dl><dt>Style</dt><dd><q>warm, saturated color palette</q></dd><dt>Background</dt><dd><q>pale beige and brown tentacle-like structures</q></dd></dl></figcaption>
+                  </figure>
+                </div>
+              </div>
+              <div class="slide" hidden>
+                <p class="shared-prompt"><strong>Shared prompt</strong> <q>a photo of giant panda</q></p>
+                <div class="example-grid caption-grid">
+                  <figure class="caption-example">
+                    <img alt="A panda sitting in a bamboo grove" height="560" loading="lazy" src="assets/panda-hidream.webp" width="560">
+                    <figcaption><strong>HiDream-O1-Dev</strong><dl><dt>Style</dt><dd><q>soft, diffused lighting</q></dd><dt>Background</dt><dd><q>tall, green bamboo stalks</q></dd></dl></figcaption>
+                  </figure>
+                  <figure class="caption-example">
+                    <img alt="A panda facing the camera from the forest floor" height="560" loading="lazy" src="assets/panda-flux.webp" width="560">
+                    <figcaption><strong>FLUX.2-dev</strong><dl><dt>Style</dt><dd><q>natural, diffused lighting and earthy tones</q></dd><dt>Background</dt><dd><q>out-of-focus green and brown vertical elements</q></dd></dl></figcaption>
+                  </figure>
+                  <figure class="caption-example">
+                    <img alt="A close-up panda portrait with a soft green background" height="560" loading="lazy" src="assets/panda-hunyuan.webp" width="560">
+                    <figcaption><strong>HunyuanImage-3.0</strong><dl><dt>Style</dt><dd><q>warm, diffused lighting</q></dd><dt>Background</dt><dd><q>tones of green, brown, and light yellow</q></dd></dl></figcaption>
+                  </figure>
+                  <figure class="caption-example">
+                    <img alt="A panda beside a large tree trunk" height="560" loading="lazy" src="assets/panda-qwen.webp" width="560">
+                    <figcaption><strong>Qwen-Image-2512</strong><dl><dt>Style</dt><dd><q>lighting is diffused and even</q></dd><dt>Background</dt><dd><q>indistinct green and brown tones</q></dd></dl></figcaption>
                   </figure>
                 </div>
               </div>
               <div class="slide" hidden>
                 <p class="shared-prompt"><strong>Shared prompt</strong> <q>a photo of tabby</q></p>
-                <div class="caption-grid">
+                <div class="example-grid caption-grid">
                   <figure class="caption-example">
-                    <img src="assets/tabby-flux.webp" width="560" height="560" loading="lazy" alt="A tabby on a wood floor in warm sunlight">
-                    <figcaption><strong>FLUX.2-dev</strong><dl><dt>Style</dt><dd><q>golden sunlight casting gentle highlights and shadows</q></dd><dt>Background</dt><dd><q>warm-toned indoor elements</q></dd></dl></figcaption>
+                    <img alt="A tabby lying on a blanket" height="560" loading="lazy" src="assets/tabby-hidream.webp" width="560">
+                    <figcaption><strong>HiDream-O1-Dev</strong><dl><dt>Style</dt><dd><q>warm, intimate atmosphere</q></dd><dt>Background</dt><dd><q>blurred bookshelf filled with books</q></dd></dl></figcaption>
                   </figure>
                   <figure class="caption-example">
-                    <img src="assets/tabby-hunyuan.webp" width="560" height="560" loading="lazy" alt="A tabby portrait with a softly blurred background">
-                    <figcaption><strong>HunyuanImage-3.0</strong><dl><dt>Style</dt><dd><q>a soft, intimate portrait style with shallow depth of field</q></dd><dt>Background</dt><dd><q>soft, out-of-focus areas of muted beige, gray, and brown tones</q></dd></dl></figcaption>
+                    <img alt="A tabby on a sunlit floor" height="560" loading="lazy" src="assets/tabby-flux.webp" width="560">
+                    <figcaption><strong>FLUX.2-dev</strong><dl><dt>Style</dt><dd><q>soft, golden sunlight</q></dd><dt>Background</dt><dd><q>wooden furniture or shelving</q></dd></dl></figcaption>
+                  </figure>
+                  <figure class="caption-example">
+                    <img alt="Close-up of a green-eyed tabby" height="560" loading="lazy" src="assets/tabby-hunyuan.webp" width="560">
+                    <figcaption><strong>HunyuanImage-3.0</strong><dl><dt>Style</dt><dd><q>lighting is gentle and natural</q></dd><dt>Background</dt><dd><q>muted earth tones and light grayish hues</q></dd></dl></figcaption>
+                  </figure>
+                  <figure class="caption-example">
+                    <img alt="A tabby sitting against a dark green background" height="560" loading="lazy" src="assets/tabby-qwen.webp" width="560">
+                    <figcaption><strong>Qwen-Image-2512</strong><dl><dt>Style</dt><dd><q>soft, natural lighting</q></dd><dt>Background</dt><dd><q>possibly a doorway or wall corner</q></dd></dl></figcaption>
+                  </figure>
+                </div>
+              </div>
+              <div class="slide" hidden>
+                <p class="shared-prompt"><strong>Shared prompt</strong> <q>a photo of black swan, which is also known as Cygnus atratus</q></p>
+                <div class="example-grid caption-grid">
+                  <figure class="caption-example">
+                    <img alt="A black swan swimming past a grassy bank" height="560" loading="lazy" src="assets/swan-hidream.webp" width="560">
+                    <figcaption><strong>HiDream-O1-Dev</strong><dl><dt>Style</dt><dd><q>quiet and contemplative</q></dd><dt>Background</dt><dd><q>tall reeds and trees</q></dd></dl></figcaption>
+                  </figure>
+                  <figure class="caption-example">
+                    <img alt="A black swan in water reflecting a pale gold sky" height="560" loading="lazy" src="assets/swan-flux.webp" width="560">
+                    <figcaption><strong>FLUX.2-dev</strong><dl><dt>Style</dt><dd><q>serene, almost painterly scene</q></dd><dt>Background</dt><dd><q>soft, warm golden and yellow hues</q></dd></dl></figcaption>
+                  </figure>
+                  <figure class="caption-example">
+                    <img alt="A black swan's curved neck in profile" height="560" loading="lazy" src="assets/swan-hunyuan.webp" width="560">
+                    <figcaption><strong>HunyuanImage-3.0</strong><dl><dt>Style</dt><dd><q>serene, softly lit portrait</q></dd><dt>Background</dt><dd><q>silhouettes of distant trees or vegetation</q></dd></dl></figcaption>
+                  </figure>
+                  <figure class="caption-example">
+                    <img alt="A black swan facing the camera" height="560" loading="lazy" src="assets/swan-qwen.webp" width="560">
+                    <figcaption><strong>Qwen-Image-2512</strong><dl><dt>Style</dt><dd><q>bold, almost painterly focal point</q></dd><dt>Background</dt><dd><q>muted green and gray tones</q></dd></dl></figcaption>
+                  </figure>
+                </div>
+              </div>
+              <div class="slide" hidden>
+                <p class="shared-prompt"><strong>Shared prompt</strong> <q>an old person kisses a young person</q></p>
+                <div class="example-grid caption-grid">
+                  <figure class="caption-example">
+                    <img alt="An older and a younger person embracing indoors" height="560" loading="lazy" src="assets/kiss-hidream.webp" width="560">
+                    <figcaption><strong>HiDream-O1-Dev</strong><dl><dt>Style</dt><dd><q>warm, intimate atmosphere</q></dd><dt>Background</dt><dd><q>a window with sheer curtains</q></dd></dl></figcaption>
+                  </figure>
+                  <figure class="caption-example">
+                    <img alt="A close-up of an older and a younger person kissing" height="560" loading="lazy" src="assets/kiss-flux.webp" width="560">
+                    <figcaption><strong>FLUX.2-dev</strong><dl><dt>Style</dt><dd><q>warm, golden glow</q></dd><dt>Background</dt><dd><q>warm, golden-yellow tones</q></dd></dl></figcaption>
+                  </figure>
+                  <figure class="caption-example">
+                    <img alt="An older man and a boy leaning toward each other outdoors" height="560" loading="lazy" src="assets/kiss-hunyuan.webp" width="560">
+                    <figcaption><strong>HunyuanImage-3.0</strong><dl><dt>Style</dt><dd><q>soft, muted color palette</q></dd><dt>Background</dt><dd><q>exposed beams and rough, aged walls</q></dd></dl></figcaption>
+                  </figure>
+                  <figure class="caption-example">
+                    <img alt="An older woman kissing a younger woman on the cheek" height="560" loading="lazy" src="assets/kiss-qwen.webp" width="560">
+                    <figcaption><strong>Qwen-Image-2512</strong><dl><dt>Style</dt><dd><q>soft, natural tones</q></dd><dt>Background</dt><dd><q>a weathered wall</q></dd></dl></figcaption>
+                  </figure>
+                </div>
+              </div>
+              <div class="slide" hidden>
+                <p class="shared-prompt"><strong>Shared prompt</strong> <q>the happy one is on the left and the upset one is on the right</q></p>
+                <div class="example-grid caption-grid">
+                  <figure class="caption-example">
+                    <img alt="Two seated men with different expressions" height="560" loading="lazy" src="assets/expressions-hidream.webp" width="560">
+                    <figcaption><strong>HiDream-O1-Dev</strong><dl><dt>Style</dt><dd><q>soft, slightly desaturated color palette</q></dd><dt>Background</dt><dd><q>an outdoor setting with green foliage</q></dd></dl></figcaption>
+                  </figure>
+                  <figure class="caption-example">
+                    <img alt="A cartoon of a smiling and an upset boy" height="560" loading="lazy" src="assets/expressions-flux.webp" width="560">
+                    <figcaption><strong>FLUX.2-dev</strong><dl><dt>Style</dt><dd><q>clean, cartoonish visual style</q></dd><dt>Background</dt><dd><q>a solid lavender-purple color</q></dd></dl></figcaption>
+                  </figure>
+                  <figure class="caption-example">
+                    <img alt="Two people looking at one another outdoors" height="560" loading="lazy" src="assets/expressions-hunyuan.webp" width="560">
+                    <figcaption><strong>HunyuanImage-3.0</strong><dl><dt>Style</dt><dd><q>soft, dreamlike atmosphere</q></dd><dt>Background</dt><dd><q>a misty, calm body of water</q></dd></dl></figcaption>
+                  </figure>
+                  <figure class="caption-example">
+                    <img alt="Side-by-side portraits of a smiling and a frowning woman" height="560" loading="lazy" src="assets/expressions-qwen.webp" width="560">
+                    <figcaption><strong>Qwen-Image-2512</strong><dl><dt>Style</dt><dd><q>clean, high-contrast split composition</q></dd><dt>Background</dt><dd><q>a solid, dark, neutral tone</q></dd></dl></figcaption>
                   </figure>
                 </div>
               </div>
             </div>
             <div class="carousel-controls" hidden>
               <button class="carousel-arrow" type="button" data-step="-1" aria-label="Previous caption example">❮</button>
-              <span role="status">1 / 2</span>
+              <span role="status">1 / 7</span>
               <button class="carousel-arrow" type="button" data-step="1" aria-label="Next caption example">❯</button>
+              <button class="carousel-arrow carousel-toggle" type="button" data-autoplay-toggle aria-label="Pause slideshow">❚❚</button>
             </div>
           </div>
           <p class="section-note">Excerpts from Qwen3-VL-8B-Instruct describe lighting, framing, and scenery that each prompt leaves unspecified.</p>
@@ -200,13 +321,32 @@
       <div class="hero-body">
         <div class="container">
           <h2 class="title is-2">Method Overview</h2>
-          <div class="content">
-            <p>WhichModel treats attribution as four-way classification. Multiple generators render the same prompt, and a separate classifier learns to predict the generator using only the resulting image. We then train classifiers on different representations to test which visual cues retain source information.</p>
-            <ul>
-              <li><strong>Low level.</strong> Handcrafted statistics describe texture alongside tone, color, edges, and other pixel-level features.</li>
-              <li><strong>Mid level.</strong> Segmentation masks, depth maps, and albedo maps isolate layout, geometry, and surface appearance.</li>
-              <li><strong>High level.</strong> Vision-language models describe image style and background separately, and a text classifier predicts the source from those descriptions.</li>
-            </ul>
+          <p>We train classifiers on three representations to test which visual cues reveal the source generator.</p>
+          <div class="method-grid">
+            <figure class="method-card">
+              <img src="assets/method-texture.webp" width="512" height="256" loading="lazy" alt="A close crop of the generated zebra’s stripe texture">
+              <figcaption>
+                <h3 class="title is-5">Low Level</h3>
+                <p>Handcrafted statistics capture texture, tone, color, and edges.</p>
+              </figcaption>
+            </figure>
+            <figure class="method-card">
+              <img src="assets/mid-zebra.webp" width="560" height="560" loading="lazy" alt="The zebra shown as a depth map, albedo estimate, original image, and segmentation mask">
+              <figcaption>
+                <h3 class="title is-5">Mid Level</h3>
+                <p>Object masks, depth, and albedo isolate layout, geometry, and surface appearance.</p>
+              </figcaption>
+            </figure>
+            <figure class="method-card">
+              <div class="method-caption-image">
+                <img src="assets/zebra-flux.webp" width="560" height="560" loading="lazy" alt="Two zebras in golden-hour light on a wide grassland">
+                <q>warm, golden-hour glow</q>
+              </div>
+              <figcaption>
+                <h3 class="title is-5">High Level</h3>
+                <p>A text classifier uses captions that describe visual style or background.</p>
+              </figcaption>
+            </figure>
           </div>
         </div>
       </div>
@@ -216,9 +356,26 @@
       <div class="hero-body">
         <div class="container">
           <h2 class="title is-2">Task Setup</h2>
-          <div class="content">
-            <p><strong>Model attribution.</strong> HiDream-O1-Dev, FLUX.2-dev, HunyuanImage-3.0, and Qwen-Image-2512 each render 1,000 ImageNet-derived prompts with four generation seeds. Classifiers are trained on ImageNet-derived images and evaluated on unseen prompts from that family and on compositional Winoground prompts. Four-way chance accuracy is 25%.</p>
-            <p><strong>Human attribution.</strong> Participants study reference boards marked Set A and Set B, then assign each new image to one of those two generators. A second group receives a one-sentence hint to compare style, texture, and background. Two-way chance accuracy is 50%.</p>
+          <div class="task-grid">
+            <section class="task-card">
+              <h3 class="title is-5">Model Attribution</h3>
+              <div class="task-strip">
+                <figure><img src="assets/panda-hidream.webp" width="560" height="560" loading="lazy" alt="HiDream panda"><figcaption>HiDream</figcaption></figure>
+                <figure><img src="assets/panda-flux.webp" width="560" height="560" loading="lazy" alt="FLUX.2 panda"><figcaption>FLUX.2</figcaption></figure>
+                <figure><img src="assets/panda-hunyuan.webp" width="560" height="560" loading="lazy" alt="HunyuanImage panda"><figcaption>Hunyuan</figcaption></figure>
+                <figure><img src="assets/panda-qwen.webp" width="560" height="560" loading="lazy" alt="Qwen-Image panda"><figcaption>Qwen</figcaption></figure>
+              </div>
+              <p>Four generators each render 1,000 ImageNet-derived prompts with four seeds. A classifier trained on these images is tested on unseen ImageNet prompts and Winoground prompts. Chance accuracy is <strong>25%</strong>.</p>
+            </section>
+            <section class="task-card">
+              <h3 class="title is-5">Human Attribution</h3>
+              <div class="task-strip">
+                <figure><img src="assets/fish-hidream.webp" width="560" height="560" loading="lazy" alt="An orange and white fish among tentacles"><figcaption>Set A</figcaption></figure>
+                <figure><img src="assets/fish-flux.webp" width="560" height="560" loading="lazy" alt="An orange and white fish against a dark reef"><figcaption>Set B</figcaption></figure>
+                <figure class="task-query"><img src="assets/swan-flux.webp" width="560" height="560" loading="lazy" alt="A black swan on golden water"><figcaption>A or B?</figcaption></figure>
+              </div>
+              <p>Participants study two reference boards and assign a new image to Set A or Set B. A second group gets a hint about style, texture, and background. Chance accuracy is <strong>50%</strong>.</p>
+            </section>
           </div>
         </div>
       </div>
@@ -273,26 +430,27 @@
             <figcaption>A classifier using 38 texture features reaches <strong>99.76%</strong> on ImageNet-derived prompts and <strong>99.07%</strong> on Winoground. The plotted groups show structure across both prompt families.</figcaption>
           </figure>
 
-          <div class="result-grid full-result">
+          <div class="result-grid result-cues full-result">
             <figure class="paper-figure">
               <h3 class="title is-4">Average Object Layout</h3>
               <img src="assets/figure-layout.webp" width="1080" height="957" loading="lazy" alt="Mean signed distance maps from four generators' segmentation masks">
               <figcaption>Qwen-Image-2512 renders the largest object on average in the matched set.</figcaption>
             </figure>
-            <table class="table is-fullwidth mid-results">
-              <caption class="title is-4">Mid-Level Attribution</caption>
-              <thead><tr><th scope="col">Input</th><th scope="col">ImageNet</th><th scope="col">Winoground</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">Object mask</th><td>59.50%</td><td>46.73%</td></tr>
-                <tr><th scope="row">Depth map</th><td>87.72%</td><td>70.50%</td></tr>
-                <tr><th scope="row">Albedo map</th><td>99.75%</td><td>97.73%</td></tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div class="content full-result">
-            <h3 class="title is-4">High-Level Attribution</h3>
-            <p>Using Qwen3-VL’s background descriptions alone, a text classifier achieves <strong>71.12%</strong> on ImageNet and <strong>65.11%</strong> on Winoground. Chance accuracy is 25%.</p>
+            <div>
+              <table class="table is-fullwidth mid-results">
+                <caption class="title is-4">Mid-Level Attribution</caption>
+                <thead><tr><th scope="col">Input</th><th scope="col">ImageNet</th><th scope="col">Winoground</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Object mask</th><td>59.50%</td><td>46.73%</td></tr>
+                  <tr><th scope="row">Depth map</th><td>87.72%</td><td>70.50%</td></tr>
+                  <tr><th scope="row">Albedo map</th><td>99.75%</td><td>97.73%</td></tr>
+                </tbody>
+              </table>
+              <div class="content">
+                <h3 class="title is-4">High-Level Attribution</h3>
+                <p>Using Qwen3-VL’s background descriptions alone, a text classifier achieves <strong>71.12%</strong> on ImageNet and <strong>65.11%</strong> on Winoground. Chance accuracy is 25%.</p>
+              </div>
+            </div>
           </div>
 
           <div class="result-grid full-result">
@@ -315,40 +473,50 @@
       <div class="hero-body">
         <div class="container">
           <h2 class="title is-2" id="source-game-title">Guess the Source</h2>
-          <p>Use the two reference images to decide which model generated the test image. There are 15 questions.</p>
-          <button class="button is-rounded is-dark source-game-start" type="button" data-start-game>Start game</button>
+          <p>Which model made the test image? Pick a reference to guess.</p>
 
           <div class="source-game-play" data-game-play hidden>
             <p class="source-game-progress" data-game-progress tabindex="-1"></p>
             <div class="source-game-board" data-game-board>
               <figure>
-                <figcaption><strong>Test prompt</strong> <q data-test-prompt></q></figcaption>
-                <img class="source-game-image" width="640" height="640" decoding="async" alt="" data-test-image>
+                <figcaption class="source-game-label"><strong>Test image</strong> <q data-test-prompt></q></figcaption>
+                <div class="source-game-image-frame">
+                  <img class="source-game-image" width="640" height="640" decoding="async" alt="" data-test-image>
+                  <span class="source-game-burst" aria-hidden="true" data-game-burst></span>
+                </div>
               </figure>
               <div>
-                <p><strong>Reference prompt</strong> <q data-reference-prompt></q></p>
+                <p class="source-game-label"><strong>References</strong> <q data-reference-prompt></q></p>
                 <div class="source-game-options" role="group" aria-label="Choose the source model">
-                  <div class="source-game-option">
+                  <button class="source-game-option" type="button" data-model-choice disabled>
                     <img class="source-game-image" width="560" height="560" decoding="async" alt="" data-reference-image>
-                    <button class="button is-light" type="button" data-model-choice disabled></button>
-                  </div>
-                  <div class="source-game-option">
+                    <span class="source-game-choice-label" data-choice-label></span>
+                  </button>
+                  <button class="source-game-option" type="button" data-model-choice disabled>
                     <img class="source-game-image" width="560" height="560" decoding="async" alt="" data-reference-image>
-                    <button class="button is-light" type="button" data-model-choice disabled></button>
-                  </div>
+                    <span class="source-game-choice-label" data-choice-label></span>
+                  </button>
                 </div>
               </div>
             </div>
           </div>
           <div class="source-game-feedback">
-            <div role="status" aria-atomic="true">
-              <p data-game-feedback></p>
-              <div class="source-game-prediction" data-game-prediction hidden>
-                <p>Pairwise ResNet-50 predicted <strong data-predicted-model></strong>.</p>
-                <p data-predicted-probabilities></p>
+            <div class="source-game-reveal" data-game-reveal hidden>
+              <div class="source-game-answer">
+                <span class="source-game-mark" aria-hidden="true" data-answer-mark></span>
+                <div>
+                  <strong class="source-game-outcome" data-game-outcome></strong>
+                  <p>Made by <strong data-answer-model></strong></p>
+                </div>
+              </div>
+              <div class="source-game-prediction">
+                <p>ResNet-50’s pick <strong data-predicted-model></strong></p>
+                <div class="source-game-probabilities" data-predicted-probabilities></div>
               </div>
             </div>
-            <button class="button is-rounded is-dark" type="button" data-next-question hidden>Next question</button>
+            <p class="source-game-status" role="status" data-game-feedback></p>
+            <button class="button is-rounded is-dark" type="button" data-next-question hidden>Next question →</button>
+            <button class="button is-rounded is-dark" type="button" data-replay-game hidden>Play again</button>
           </div>
         </div>
       </div>
