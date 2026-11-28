@@ -14,7 +14,9 @@ header .hero-body { padding-block: 3rem 2.5rem; }
 main .container { max-width: 69rem !important; }
 .teaser .hero-body { padding-top: 0; padding-bottom: 1.5rem; }
 .teaser-figure { max-width: 55rem; margin-inline: auto; }
+.teaser-motion { display: block; width: 100%; height: auto; aspect-ratio: 916 / 862; background: white; }
 .teaser-figure figcaption { text-align: center; }
+.teaser-play { margin-bottom: .55rem; color: #25435d; border-color: #ccddea; background: #f1f7fc; }
 .paper-section.hero.is-small .hero-body { padding-block: 1.05rem; }
 .paper-section + .paper-section .container { border-top: 1px solid #eee; padding-top: 1.2rem; }
 .paper-section .title.is-2 { margin-bottom: 1rem; }

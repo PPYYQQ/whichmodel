@@ -69,3 +69,27 @@ for (const carousel of document.querySelectorAll("[data-carousel]")) {
     updateToggle();
   }
 }
+
+const overviewMotion = document.querySelector("[data-overview-motion]");
+const overviewPlay = document.querySelector("[data-overview-play]");
+const overviewMotionPreference = matchMedia("(prefers-reduced-motion: reduce)");
+const overviewObserver = new IntersectionObserver(([entry]) => {
+  if (entry.intersectionRatio < 0.45 || overviewMotionPreference.matches) return;
+  overviewObserver.disconnect();
+  overviewMotion.play().catch(() => {});
+}, { threshold: 0.45 });
+
+function updateOverviewPlay() {
+  if (overviewMotion.ended) overviewPlay.textContent = "Replay animation";
+  else overviewPlay.textContent = overviewMotion.paused ? "Play animation" : "Pause animation";
+}
+
+overviewPlay.addEventListener("click", () => {
+  overviewObserver.disconnect();
+  if (overviewMotion.paused) overviewMotion.play().catch(updateOverviewPlay);
+  else overviewMotion.pause();
+});
+for (const event of ["play", "pause", "ended"]) overviewMotion.addEventListener(event, updateOverviewPlay);
+overviewMotion.controls = false;
+overviewPlay.hidden = false;
+overviewObserver.observe(overviewMotion);

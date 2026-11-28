@@ -9,8 +9,8 @@
   <meta property="og:image" content="https://ppyyqq.github.io/whichmodel/assets/figure-framework.webp">
   <title>Probing Visual Idiosyncrasies in Text-to-Image Models</title>
   <link rel="stylesheet" href="assets/bulma.min.css">
-  <link rel="stylesheet" href="style.css?v=3">
-  <script src="main.js?v=3" defer></script>
+  <link rel="stylesheet" href="style.css?v=4">
+  <script src="main.js?v=4" defer></script>
   <script src="source-game.js?v=3" defer></script>
 </head>
 <body>
@@ -42,12 +42,18 @@
   </header>
 
   <main>
-    <section class="hero teaser" aria-label="Research overview">
+    <section class="hero teaser" id="research-overview" aria-label="Research overview">
       <div class="hero-body">
         <div class="container">
           <figure class="paper-figure teaser-figure">
-            <img src="assets/figure-framework.webp" width="1440" height="1179" alt="Paper overview showing four-way attribution from matched prompts and the low-, mid-, and high-level analyses" fetchpriority="high">
-            <figcaption>WhichModel studies whether images made from shared prompts reveal their source, then probes the visual cues at three levels.</figcaption>
+            <video class="teaser-motion" id="overview-motion" width="916" height="862" controls muted playsinline preload="none" poster="assets/figure-framework.webp" aria-label="Animated research overview" aria-describedby="research-overview-caption" data-overview-motion>
+              <source src="assets/figure-framework-walkthrough.webm" type="video/webm">
+              <img src="assets/figure-framework.webp" width="1440" height="1179" alt="Paper overview showing four-way attribution from matched prompts and the low-, mid-, and high-level analyses">
+            </video>
+            <figcaption>
+              <button class="button is-small is-rounded teaser-play" type="button" aria-controls="overview-motion" data-overview-play hidden>Play animation</button>
+              <p id="research-overview-caption">Four generators render the same prompts. A classifier predicts which generator made each image, then separate analyses test source cues in texture and color, object layout and surfaces, and descriptions of style and background.</p>
+            </figcaption>
           </figure>
         </div>
       </div>
