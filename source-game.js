@@ -17,7 +17,9 @@ const sourceGameQuestions = [
 ];
 
 const sourceGame = document.querySelector("#source-game");
+const sourceInstructions = sourceGame.querySelector("[data-game-instructions]");
 const sourceReplay = sourceGame.querySelector("[data-replay-game]");
+const sourceResults = sourceGame.querySelector("[data-game-results]");
 const sourcePlay = sourceGame.querySelector("[data-game-play]");
 const sourceProgress = sourceGame.querySelector("[data-game-progress]");
 const sourceBoard = sourceGame.querySelector("[data-game-board]");
@@ -49,6 +51,8 @@ const sourceReferenceSets = [
   { image: "panda", prompt: "a photo of giant panda" },
   { image: "tabby", prompt: "a photo of tabby" },
 ];
+
+const sourceStudyDistribution = [[40, 14], [50, 14], [60, 10], [70, 14], [80, 8], [90, 6], [100, 3]];
 
 let sourceRounds = [];
 let sourceRoundIndex = 0;
@@ -126,12 +130,56 @@ function beginSourceGame(moveFocus = true) {
   sourceRounds = shuffledSourceQuestions(sourceGameQuestions);
   sourceRoundIndex = 0;
   sourceScore = 0;
-  sourceReplay.hidden = true;
+  sourceResults.hidden = true;
+  sourceInstructions.hidden = false;
   sourcePlay.hidden = false;
   showSourceQuestion(moveFocus);
 }
 
 sourceReplay.addEventListener("click", () => beginSourceGame());
+
+function showSourceResults() {
+  const score = (100 * sourceScore) / sourceRounds.length;
+  const accuracy = score.toFixed(2) + "%";
+  const scoreCount = sourceScore + " of " + sourceRounds.length + " correct";
+  const participants = sourceStudyDistribution.reduce((sum, [, count]) => sum + count, 0);
+  const mean = sourceStudyDistribution.reduce((sum, [value, count]) => sum + value * count, 0) / participants;
+  const rank = sourceStudyDistribution.reduce((place, [value, count]) => value > score ? place + count : place, 1);
+  const ties = sourceStudyDistribution.find(([value]) => value === score)?.[1] ?? 0;
+  const maxCount = Math.max(...sourceStudyDistribution.map(([, count]) => count));
+
+  sourceResults.querySelector("[data-score-accuracy]").textContent = accuracy;
+  sourceResults.querySelector("[data-score-count]").textContent = scoreCount;
+  sourceResults.querySelector("[data-score-rank]").textContent = "#" + rank;
+  sourceResults.querySelector("[data-score-total]").textContent = "of " + (participants + 1);
+  const tieNote = sourceResults.querySelector("[data-score-tied]");
+  tieNote.textContent = "Tied with " + ties + " participants";
+  tieNote.hidden = ties === 0;
+
+  sourceResults.querySelector("[data-study-mean]").textContent = mean.toFixed(2) + "%";
+  sourceResults.querySelector("[data-study-count]").textContent = participants;
+  sourceResults.querySelector("[data-study-max]").textContent = maxCount;
+  sourceResults.querySelector("[data-study-mid]").textContent = maxCount / 2;
+  sourceResults.querySelector("[data-study-mean-line]").style.setProperty("--score-position", mean + "%");
+  sourceResults.querySelector("[data-player-score-line]").style.setProperty("--score-position", accuracy);
+  sourceResults.querySelector("[data-score-bars]").replaceChildren(...sourceStudyDistribution.map(([value, count]) => {
+    const bar = document.createElement("span");
+    bar.style.setProperty("--score-position", value + "%");
+    bar.style.setProperty("--bar-height", (100 * count / maxCount) + "%");
+    return bar;
+  }));
+  const distribution = sourceStudyDistribution.map(([value, count]) => count + " scored " + value + "%").join(", ");
+  sourceResults.querySelector("[data-score-chart]").setAttribute("aria-label", "Study accuracy distribution. " + distribution + ".");
+
+  sourceInstructions.hidden = true;
+  sourcePlay.hidden = true;
+  sourceNext.hidden = true;
+  sourceReveal.hidden = true;
+  sourceResults.hidden = false;
+  sourceResults.querySelector("#source-score-title").focus();
+  sourceFeedback.classList.add("is-sr-only");
+  sourceFeedback.textContent = scoreCount + ". Reference rank " + rank + " of " + (participants + 1) + ".";
+}
 
 for (const button of sourceChoices) {
   button.addEventListener("click", () => {
@@ -184,13 +232,7 @@ sourceNext.addEventListener("click", () => {
     showSourceQuestion();
     return;
   }
-  sourcePlay.hidden = true;
-  sourceNext.hidden = true;
-  sourceReveal.hidden = true;
-  sourceFeedback.classList.remove("is-sr-only");
-  sourceFeedback.textContent = `${sourceScore} of ${sourceRounds.length} correct.`;
-  sourceReplay.hidden = false;
-  sourceReplay.focus();
+  showSourceResults();
 });
 
 sourceGame.hidden = false;
