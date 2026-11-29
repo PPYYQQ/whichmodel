@@ -45,6 +45,7 @@ const overviewStepDuration = 4000;
 let overviewProgress;
 let overviewVisible = false;
 let overviewPlaying = !overviewReducedMotion.matches;
+let overviewAtEnd = false;
 
 function makeOverviewCrop([left, top, width, height]) {
   const crop = document.createElement("span");
@@ -100,14 +101,17 @@ const overviewButtons = overviewSteps.map(({ title }, index) => {
 });
 
 function syncOverviewPlayback() {
-  overviewPlay.textContent = overviewPlaying ? "Pause" : "Play";
-  overviewPlay.setAttribute("aria-label", overviewPlaying ? "Pause research overview" : "Play research overview");
+  const action = overviewAtEnd ? "Replay" : overviewPlaying ? "Pause" : "Play";
+  overviewPlay.textContent = action;
+  overviewPlay.setAttribute("aria-label", action + " research overview");
+  if (overviewAtEnd) return;
   if (overviewPlaying && overviewVisible && !document.hidden) overviewProgress.play();
   else overviewProgress.pause();
 }
 
 function showOverviewStep(index, announce = false) {
   const { title, detail, analysis = false } = overviewSteps[index];
+  overviewAtEnd = index === overviewSteps.length - 1;
   overviewCanvas.dataset.step = index;
   overviewExpansion.setAttribute("aria-hidden", String(!analysis));
   overviewTitle.textContent = title;
@@ -133,10 +137,8 @@ function showOverviewStep(index, announce = false) {
     [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }],
     { duration: overviewStepDuration, fill: "both" }
   );
-  overviewProgress.finished.then(
-    () => showOverviewStep((index + 1) % overviewSteps.length),
-    () => {}
-  );
+  if (overviewAtEnd) overviewProgress.finish();
+  else overviewProgress.finished.then(() => showOverviewStep(index + 1), () => {});
   syncOverviewPlayback();
 }
 
@@ -154,6 +156,11 @@ overviewTrack.addEventListener("keydown", (event) => {
 });
 
 overviewPlay.addEventListener("click", () => {
+  if (overviewAtEnd) {
+    overviewPlaying = true;
+    showOverviewStep(0, true);
+    return;
+  }
   overviewPlaying = !overviewPlaying;
   syncOverviewPlayback();
 });
