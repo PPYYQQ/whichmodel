@@ -1,6 +1,8 @@
 const overview = document.querySelector("[data-overview]");
 const overviewPlayer = overview.querySelector("[data-overview-player]");
 const overviewCanvas = overview.querySelector("[data-overview-canvas]");
+const overviewFlow = overview.querySelector("[data-overview-flow]");
+const overviewExpansion = overview.querySelector("[data-overview-expansion]");
 const overviewTrack = overview.querySelector("[data-overview-track]");
 const overviewCount = overview.querySelector("[data-overview-count]");
 const overviewPlay = overview.querySelector("[data-overview-play]");
@@ -11,13 +13,10 @@ const overviewAnnouncement = overview.querySelector("[data-overview-announcement
 const overviewReducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 
 const overviewSteps = [
-  { scene: "attribution", title: "Start with one shared prompt", detail: "Use the same ImageNet prompt, such as “a photo of zebra”, for all four generators." },
-  { scene: "attribution", title: "Generate four matched sets", detail: "HiDream, FLUX.2, Hunyuan and Qwen each make their own images from the same prompts." },
-  { scene: "attribution", title: "Predict the source from pixels", detail: "A four-way classifier learns which generator made each image." },
-  { scene: "analysis", title: "Low level · Texture and color", detail: "Measure pixel statistics and test how well they identify the source." },
-  { scene: "analysis", title: "Mid level · Layout and surfaces", detail: "Use object masks, depth maps and albedo to isolate visual cues." },
-  { scene: "analysis", title: "High level · Style and background", detail: "A vision-language model describes these cues so a text classifier can predict the source." },
-  { scene: "summary", title: "Different generators leave distinct cues", detail: "ResNet-50 reaches 100% accuracy on held-out ImageNet prompts." },
+  { title: "Start with one shared prompt", detail: "Use the same ImageNet prompt, such as “a photo of zebra”, for all four generators." },
+  { title: "Generate four matched sets", detail: "HiDream, FLUX.2, Hunyuan and Qwen each make their own images from the same prompts." },
+  { title: "Nearly perfect attribution", detail: "ResNet-50 reaches 100.00% on held-out ImageNet prompts and 98.94% on Winoground." },
+  { title: "What gives the source away?", detail: "We analyze visual cues at three levels.", analysis: true },
 ];
 
 const attributionCrops = [
@@ -34,16 +33,15 @@ const attributionCrops = [
 ];
 
 const analysisCrops = [
-  { name: "Low level", bounds: [370, 827, 282, 261], step: 3 },
-  { name: "Mid level", bounds: [666, 827, 286, 261], step: 4 },
-  { name: "High level", bounds: [967, 827, 396, 261], step: 5 },
+  { name: "Low level", detail: "Texture and color", bounds: [370, 827, 282, 261] },
+  { name: "Mid level", detail: "Masks, depth and albedo", bounds: [666, 827, 286, 261] },
+  { name: "High level", detail: "Style and background", bounds: [967, 827, 396, 261] },
 ];
 
 const overviewSourceWidth = 1404;
 const overviewSourceHeight = 1149;
 const overviewAttributionHeight = 744;
 const overviewStepDuration = 4000;
-let overviewStep = 0;
 let overviewProgress;
 let overviewVisible = false;
 let overviewPlaying = !overviewReducedMotion.matches;
@@ -61,6 +59,7 @@ const overviewPieces = attributionCrops.map(({ step, bounds, motion, delay }) =>
   const [left, top, width, height] = bounds;
   const element = makeOverviewCrop(bounds);
   element.classList.add("overview-piece", "overview-piece-" + motion);
+  element.hidden = true;
   element.style.left = (100 * left / overviewSourceWidth) + "%";
   element.style.top = (100 * top / overviewAttributionHeight) + "%";
   element.style.width = (100 * width / overviewSourceWidth) + "%";
@@ -71,17 +70,20 @@ const overviewPieces = attributionCrops.map(({ step, bounds, motion, delay }) =>
 });
 
 const overviewAnalysis = overview.querySelector("[data-overview-analysis]");
-const overviewCues = analysisCrops.map(({ name, bounds, step }) => {
+for (const [index, { name, detail, bounds }] of analysisCrops.entries()) {
   const element = document.createElement("div");
   element.className = "overview-cue";
+  element.setAttribute("role", "listitem");
+  element.style.setProperty("--cue-delay", (120 + index * 140) + "ms");
   const crop = makeOverviewCrop(bounds);
   crop.style.aspectRatio = bounds[2] + " / " + bounds[3];
   const label = document.createElement("strong");
   label.textContent = name;
-  element.append(crop, label);
+  const description = document.createElement("span");
+  description.textContent = detail;
+  element.append(crop, label, description);
   overviewAnalysis.append(element);
-  return { element, step };
-});
+}
 
 const overviewButtons = overviewSteps.map(({ title }, index) => {
   const button = document.createElement("button");
@@ -105,27 +107,19 @@ function syncOverviewPlayback() {
 }
 
 function showOverviewStep(index, announce = false) {
-  const { scene, title, detail } = overviewSteps[index];
-  overviewStep = index;
-  overviewCanvas.dataset.scene = scene;
+  const { title, detail, analysis = false } = overviewSteps[index];
   overviewCanvas.dataset.step = index;
+  overviewExpansion.setAttribute("aria-hidden", String(!analysis));
   overviewTitle.textContent = title;
   overviewDescription.textContent = detail;
   overviewCount.textContent = (index + 1) + " / " + overviewSteps.length;
   if (announce) overviewAnnouncement.textContent = title + ". " + detail;
   if (!overviewReducedMotion.matches) overviewCopy.animate([{ opacity: 0.45 }, { opacity: 1 }], { duration: 280 });
 
-  if (scene === "attribution") {
-    for (const { element, step } of overviewPieces) {
-      element.hidden = step > index;
-      element.classList.toggle("is-entering", step === index);
-    }
-  } else if (scene === "analysis") {
-    const cueCount = index - 2;
-    for (const [position, { element, step }] of overviewCues.entries()) {
-      element.classList.toggle("is-built", step <= index);
-      element.style.left = (100 * (position + 0.5) / cueCount) + "%";
-    }
+  for (const { element, step } of overviewPieces) {
+    if (step > index) element.classList.remove("is-entering");
+    else if (element.hidden) element.classList.toggle("is-entering", step === index);
+    element.hidden = step > index;
   }
 
   for (const [position, { button }] of overviewButtons.entries()) {
@@ -175,4 +169,4 @@ showOverviewStep(0);
 new IntersectionObserver(([entry]) => {
   overviewVisible = entry.intersectionRatio >= 0.35;
   syncOverviewPlayback();
-}, { threshold: 0.35 }).observe(overviewPlayer);
+}, { threshold: 0.35 }).observe(overviewFlow);

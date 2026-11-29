@@ -9,9 +9,9 @@
   <meta property="og:image" content="https://ppyyqq.github.io/whichmodel/assets/figure-framework.webp">
   <title>Probing Visual Idiosyncrasies in Text-to-Image Models</title>
   <link rel="stylesheet" href="assets/bulma.min.css">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
   <script src="main.js?v=5" defer></script>
-  <script src="overview.js" defer></script>
+  <script src="overview.js?v=2" defer></script>
   <script src="source-game.js?v=3" defer></script>
 </head>
 <body>
@@ -61,15 +61,14 @@
                 </div>
                 <p class="is-sr-only" role="status" data-overview-announcement></p>
               </div>
-              <div class="overview-canvas" data-overview-canvas aria-hidden="true">
-                <div class="overview-scene" data-overview-scene="attribution">
+              <div class="overview-canvas" data-overview-canvas>
+                <div class="overview-flow" aria-hidden="true" data-overview-flow>
                   <div class="overview-attribution" data-overview-attribution></div>
                 </div>
-                <div class="overview-scene" data-overview-scene="analysis">
-                  <div class="overview-analysis" data-overview-analysis></div>
-                </div>
-                <div class="overview-scene" data-overview-scene="summary">
-                  <img class="overview-summary" src="assets/figure-framework.webp" width="1440" height="1179" alt="">
+                <div class="overview-expansion" aria-hidden="true" data-overview-expansion>
+                  <div class="overview-expansion-clip">
+                    <div class="overview-analysis" role="list" aria-label="Three levels of visual analysis" data-overview-analysis></div>
+                  </div>
                 </div>
               </div>
             </div>
