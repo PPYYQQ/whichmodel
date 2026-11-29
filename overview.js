@@ -33,7 +33,7 @@ const attributionCrops = [
 ];
 
 const analysisCrops = [
-  { name: "Low level", detail: "Texture and color", bounds: [370, 827, 282, 261] },
+  { name: "Low level", detail: "Texture, color, edges…", bounds: [370, 827, 282, 261] },
   { name: "Mid level", detail: "Masks, depth and albedo", bounds: [666, 827, 286, 261] },
   { name: "High level", detail: "Style and background", bounds: [967, 827, 396, 261] },
 ];
