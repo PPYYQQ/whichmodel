@@ -9,8 +9,9 @@
   <meta property="og:image" content="https://ppyyqq.github.io/whichmodel/assets/figure-framework.webp">
   <title>Probing Visual Idiosyncrasies in Text-to-Image Models</title>
   <link rel="stylesheet" href="assets/bulma.min.css">
-  <link rel="stylesheet" href="style.css?v=4">
-  <script src="main.js?v=4" defer></script>
+  <link rel="stylesheet" href="style.css?v=5">
+  <script src="main.js?v=5" defer></script>
+  <script src="overview.js" defer></script>
   <script src="source-game.js?v=3" defer></script>
 </head>
 <body>
@@ -45,15 +46,34 @@
     <section class="hero teaser" id="research-overview" aria-label="Research overview">
       <div class="hero-body">
         <div class="container">
-          <figure class="paper-figure teaser-figure">
-            <video class="teaser-motion" id="overview-motion" width="916" height="862" controls muted playsinline preload="none" poster="assets/figure-framework.webp" aria-label="Animated research overview" aria-describedby="research-overview-caption" data-overview-motion>
-              <source src="assets/figure-framework-walkthrough.webm" type="video/webm">
-              <img src="assets/figure-framework.webp" width="1440" height="1179" alt="Paper overview showing four-way attribution from matched prompts and the low-, mid-, and high-level analyses">
-            </video>
-            <figcaption>
-              <button class="button is-small is-rounded teaser-play" type="button" aria-controls="overview-motion" data-overview-play hidden>Play animation</button>
-              <p id="research-overview-caption">Four generators render the same prompts. A classifier predicts which generator made each image, then separate analyses test source cues in texture and color, object layout and surfaces, and descriptions of style and background.</p>
-            </figcaption>
+          <figure class="paper-figure teaser-figure" data-overview>
+            <img src="assets/figure-framework.webp" width="1440" height="1179" alt="Paper overview showing four-way attribution from matched prompts and the low-, mid-, and high-level analyses" fetchpriority="high" data-overview-fallback>
+            <div class="overview-player" data-overview-player hidden>
+              <div class="overview-panel">
+                <div class="overview-toolbar">
+                  <div class="overview-track" role="group" aria-label="Research overview steps" data-overview-track></div>
+                  <span class="overview-count" data-overview-count aria-hidden="true"></span>
+                  <button class="button is-small is-rounded overview-play" type="button" aria-controls="overview-slide" data-overview-play>Pause</button>
+                </div>
+                <div class="overview-copy" id="overview-slide" data-overview-copy>
+                  <h2 class="overview-title" data-overview-title></h2>
+                  <p data-overview-description></p>
+                </div>
+                <p class="is-sr-only" role="status" data-overview-announcement></p>
+              </div>
+              <div class="overview-canvas" data-overview-canvas aria-hidden="true">
+                <div class="overview-scene" data-overview-scene="attribution">
+                  <div class="overview-attribution" data-overview-attribution></div>
+                </div>
+                <div class="overview-scene" data-overview-scene="analysis">
+                  <div class="overview-analysis" data-overview-analysis></div>
+                </div>
+                <div class="overview-scene" data-overview-scene="summary">
+                  <img class="overview-summary" src="assets/figure-framework.webp" width="1440" height="1179" alt="">
+                </div>
+              </div>
+            </div>
+            <figcaption>Four generators render the same prompts. A classifier predicts which generator made each image, then separate analyses test source cues in texture and color, object layout and surfaces, and descriptions of style and background.</figcaption>
           </figure>
         </div>
       </div>
